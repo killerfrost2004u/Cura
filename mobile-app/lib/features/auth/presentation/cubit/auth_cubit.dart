@@ -1,56 +1,104 @@
+import '../../domain/usecases/update_display_name.dart';
+import '../../../../core/error/failures.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../domain/entities/user_entity.dart';
 import '../../domain/usecases/get_current_user.dart';
 import '../../domain/usecases/login.dart';
 import '../../domain/usecases/logout.dart';
 import '../../domain/usecases/register.dart';
+import '../../domain/usecases/recover_password.dart';
 import 'auth_state.dart';
 
 class AuthCubit extends Cubit<AuthState> {
-  AuthCubit({required Login login, required Register register, required Logout logout, required GetCurrentUser getCurrentUser})
-      : _login = login, _register = register, _logout = logout, _getCurrentUser = getCurrentUser, super(const AuthState());
+  AuthCubit(
+      {UpdateDisplayName? updateDisplayName,
+      required Login login,
+      required Register register,
+      required Logout logout,
+      required GetCurrentUser getCurrentUser,
+      required RecoverPassword recover})
+      : _updateDisplayName = updateDisplayName,
+        _login = login,
+        _register = register,
+        _logout = logout,
+        _getCurrentUser = getCurrentUser,
+        _recover = recover,
+        super(const AuthState());
+  final UpdateDisplayName? _updateDisplayName;
   final Login _login;
   final Register _register;
   final Logout _logout;
   final GetCurrentUser _getCurrentUser;
+  final RecoverPassword _recover;
 
-  Future<void> checkSession() async {
+  // Keep the authenticated route mounted while saving profile changes.
+  Future<bool> updateDisplayName(String name) async {
+    final user = state.user;
+    final update = _updateDisplayName;
+    if (isClosed ||
+        state.status != AuthStatus.authenticated ||
+        user == null ||
+        update == null) {
+      return false;
+    }
     try {
-      final user = await _getCurrentUser();
-      emit(user == null ? const AuthState(status: AuthStatus.unauthenticated) : AuthState(status: AuthStatus.authenticated, user: user));
+      final updated = await update(user, name);
+      if (isClosed ||
+          state.status != AuthStatus.authenticated ||
+          !identical(state.user, user)) {
+        return false;
+      }
+      emit(AuthState(status: AuthStatus.authenticated, user: updated));
+      return true;
     } catch (_) {
-      emit(const AuthState(status: AuthStatus.unauthenticated));
+      return false;
     }
   }
 
-  Future<void> login({required String email, required String password}) async {
-    emit(const AuthState(status: AuthStatus.loading));
+  Future<void> checkSession() => _run(_getCurrentUser.call, restoring: true);
+  Future<void> login({required String email, required String password}) =>
+      _run(() => _login(email: email, password: password));
+  Future<void> register(
+          {required String name,
+          required String email,
+          required String password}) =>
+      _run(() => _register(name: name, email: email, password: password),
+          registering: true);
+  Future<void> logout() => _run(() async {
+        await _logout();
+        return null;
+      }, signingOut: true);
+  Future<void> recover(String email) => _run(() async {
+        await _recover(email);
+        return null;
+      }, empty: AuthStatus.recovered);
+
+  Future<void> _run(Future<UserEntity?> Function() action,
+      {bool registering = false,
+      bool restoring = false,
+      bool signingOut = false,
+      AuthStatus empty = AuthStatus.unauthenticated}) async {
+    if (isClosed || state.status == AuthStatus.loading) return;
+    emit(AuthState(status: AuthStatus.loading, user: state.user));
     try {
-      emit(AuthState(status: AuthStatus.authenticated, user: await _login(email: email, password: password)));
+      final user = await action();
+      if (!isClosed) {
+        emit(AuthState(
+            status: user == null ? empty : AuthStatus.authenticated,
+            registered: registering,
+            user: user));
+      }
     } catch (error) {
-      emit(AuthState(status: AuthStatus.failure, errorMessage: _message(error)));
+      if (isClosed) return;
+      if (signingOut || (restoring && error is UnauthorizedFailure)) {
+        emit(const AuthState(status: AuthStatus.unauthenticated));
+        return;
+      }
+      emit(AuthState(
+          status: AuthStatus.failure,
+          user: state.user,
+          errorMessage:
+              error is Failure ? error.message : 'Authentication failed.'));
     }
   }
-
-  Future<void> register({required String name, required String email, required String password}) async {
-    emit(const AuthState(status: AuthStatus.loading));
-    try {
-      emit(AuthState(status: AuthStatus.authenticated, user: await _register(name: name, email: email, password: password)));
-    } catch (error) {
-      emit(AuthState(status: AuthStatus.failure, errorMessage: _message(error)));
-    }
-  }
-
-  Future<void> logout() async {
-    emit(const AuthState(status: AuthStatus.loading));
-    try {
-      await _logout();
-      emit(const AuthState(status: AuthStatus.unauthenticated));
-    } catch (error) {
-      emit(AuthState(status: AuthStatus.failure, errorMessage: _message(error)));
-    }
-  }
-
-  String _message(Object error) => error is ArgumentError
-      ? error.message?.toString() ?? 'Invalid input.'
-      : 'Something went wrong. Please try again.';
 }
