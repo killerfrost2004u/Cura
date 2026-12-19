@@ -2,31 +2,45 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/router/route_names.dart';
+import '../../../../core/widgets/app_button.dart';
+import '../../../../core/widgets/cura_panel.dart';
+import '../../../../core/widgets/cura_orb.dart';
 import '../../../auth/presentation/cubit/auth_cubit.dart';
 import '../../../auth/presentation/cubit/auth_state.dart';
 
-class SplashScreen extends StatefulWidget {
-  const SplashScreen({super.key});
+class SplashScreen extends StatelessWidget {
+  const SplashScreen({super.key, this.preview = false});
+  final bool preview;
   @override
-  State<SplashScreen> createState() => _SplashScreenState();
-}
-class _SplashScreenState extends State<SplashScreen> {
-  bool _navigated = false;
-  @override
-  Widget build(BuildContext context) => BlocListener<AuthCubit, AuthState>(
-    listener: (context, state) {
-      if (_navigated || state.status == AuthStatus.initial || state.status == AuthStatus.loading) return;
-      _navigated = true;
-      context.go(state.status == AuthStatus.authenticated ? RouteNames.home : RouteNames.login);
-    },
-    child: const Scaffold(body: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
-      Icon(Icons.blur_circular, size: 84),
-      SizedBox(height: 12),
-      Text('Cura', style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold)),
-      SizedBox(height: 8),
-      Text('Adaptive Interface System'),
-      SizedBox(height: 28),
-      CircularProgressIndicator(),
-    ]))),
-  );
+  Widget build(BuildContext context) => BlocBuilder<AuthCubit, AuthState>(
+      builder: (context, state) => CuraPanel(centered: true, children: [
+            const CuraBrand(),
+            const CuraOrb(260),
+            TourCopy(
+                context.t('Adaptive AI Healthcare Assistant',
+                    'مساعد رعاية صحية ذكي وتكيّفي'),
+                context.t('A little more support for everyday life.',
+                    'دعم إضافي لحياتك اليومية.')),
+            if (preview)
+              AppButton(
+                  label: context.t('Back to settings', 'العودة إلى الإعدادات'),
+                  onPressed: () => Navigator.pop(context))
+            else if (state.status == AuthStatus.loading ||
+                state.status == AuthStatus.initial)
+              const CircularProgressIndicator()
+            else ...[
+              if (state.status == AuthStatus.failure)
+                Text(context.t(
+                    'Could not restore your session. Please sign in.',
+                    'تعذّر استعادة الجلسة. يُرجى تسجيل الدخول.')),
+              AppButton(
+                  label: context.t('Get started', 'ابدأ'),
+                  icon: Icons.arrow_forward,
+                  onPressed: () => context.push(RouteNames.onboarding)),
+              AppButton(
+                  label: context.t('Sign in demo', 'تجربة تسجيل الدخول'),
+                  kind: ButtonKind.secondary,
+                  onPressed: () => context.push(RouteNames.login))
+            ]
+          ]));
 }

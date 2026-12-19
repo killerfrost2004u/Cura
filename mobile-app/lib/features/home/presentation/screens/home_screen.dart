@@ -1,37 +1,52 @@
+import 'normal_dashboard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/theme/app_colors.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../core/router/route_names.dart';
+import '../../../../core/widgets/app_button.dart';
+import '../../../../core/widgets/cura_panel.dart';
 import '../../../auth/presentation/cubit/auth_cubit.dart';
+import '../../../onboarding/domain/entities/app_mode.dart';
+import '../../../onboarding/presentation/cubit/mode_cubit.dart';
+import '../../../onboarding/presentation/widgets/mode_style.dart';
 
+/// Shared placeholder until each dashboard is implemented.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Cura'), actions: [
-      IconButton(tooltip: 'Sign out', onPressed: () => context.read<AuthCubit>().logout(), icon: const Icon(Icons.logout)),
-    ]),
-    body: ListView(padding: const EdgeInsets.all(24), children: [
-      Text('Your day, made easier', style: Theme.of(context).textTheme.headlineMedium),
-      const SizedBox(height: 8),
-      const Text('Starter dashboard. Connect each mode to its feature screens and backend.', style: TextStyle(color: AppColors.muted)),
-      const SizedBox(height: 24),
-      const _ModeCard(icon: Icons.auto_awesome, title: 'Normal mode', subtitle: 'AI assistant and app controls', color: AppColors.secondary),
-      const _ModeCard(icon: Icons.favorite_outline, title: 'Alzheimer’s support', subtitle: 'Daily routines, memories and trusted contacts', color: Color(0xFFF39A63)),
-      const _ModeCard(icon: Icons.center_focus_strong, title: 'ADHD support', subtitle: 'Focus sessions, tasks and mood check-ins', color: AppColors.success),
-      const _ModeCard(icon: Icons.people_outline, title: 'Caregiver dashboard', subtitle: 'Consent-based routine overview', color: AppColors.primary),
-    ]),
-  );
-}
-class _ModeCard extends StatelessWidget {
-  const _ModeCard({required this.icon, required this.title, required this.subtitle, required this.color});
-  final IconData icon; final String title; final String subtitle; final Color color;
-  @override
-  Widget build(BuildContext context) => Card(
-    margin: const EdgeInsets.only(bottom: 14),
-    child: ListTile(
-      leading: CircleAvatar(backgroundColor: color.withValues(alpha: 0.14), child: Icon(icon, color: color)),
-      title: Text(title), subtitle: Text(subtitle), trailing: const Icon(Icons.chevron_right),
-      onTap: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$title is a planned feature.'))),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final mode = context.watch<ModeCubit>().state.selected ?? AppMode.normal;
+    if (mode == AppMode.normal) return const NormalDashboard();
+    final t = context.t;
+    return Scaffold(
+        appBar: AppBar(title: const Text('CURA'), actions: [
+          IconButton(
+              tooltip: t('Sign out', 'تسجيل الخروج'),
+              onPressed: () => context.read<AuthCubit>().logout(),
+              icon: const Icon(Icons.logout))
+        ]),
+        body: ListView(padding: const EdgeInsets.all(20), children: [
+          Text(t('Your day, made easier', 'يومك أسهل'),
+              style: Theme.of(context).textTheme.headlineMedium),
+          const SizedBox(height: 20),
+          ModeTile(mode,
+              selected: true, onTap: () => context.push(RouteNames.modes)),
+          if (mode == AppMode.care)
+            Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Text(t(
+                    'This interface does not grant access to patient data.',
+                    'لا تتيح هذه الواجهة الوصول إلى بيانات المرضى.'))),
+          const SizedBox(height: 16),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            AppButton(
+                label: t('Choose a mode', 'اختيار الوضع'),
+                onPressed: () => context.push(RouteNames.modes)),
+            AppButton(
+                label: t('Permissions & privacy', 'الأذونات والخصوصية'),
+                kind: ButtonKind.secondary,
+                onPressed: () => context.push(RouteNames.privacy))
+          ])
+        ]));
+  }
 }
