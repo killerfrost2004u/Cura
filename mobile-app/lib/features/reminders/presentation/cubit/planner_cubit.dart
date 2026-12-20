@@ -138,8 +138,13 @@ class PlannerCubit extends Cubit<PlannerState> with WidgetsBindingObserver {
 }
 
 class ScheduleCubit extends Cubit<DateTime> {
+  static final firstDay = DateTime(1900);
+  static final lastDay = DateTime(2200, 12, 31);
   ScheduleCubit(DateTime today) : super(DateUtils.dateOnly(today));
-  void jump(DateTime day) => emit(DateUtils.dateOnly(day));
+  void jump(DateTime day) {
+    final date = DateUtils.dateOnly(day);
+    if (!date.isBefore(firstDay) && !date.isAfter(lastDay)) emit(date);
+  }
   void shift(int delta) =>
       jump(DateTime(state.year, state.month, state.day + delta));
 }

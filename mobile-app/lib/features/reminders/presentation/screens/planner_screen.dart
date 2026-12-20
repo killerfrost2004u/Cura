@@ -55,7 +55,9 @@ class _PlannerScreenState extends State<PlannerScreen> {
                   IconButton(
                       tooltip: t('Previous day', 'اليوم السابق'),
                       icon: const Icon(Icons.chevron_left),
-                      onPressed: () => days.shift(-1)),
+                      onPressed: days.state.isAfter(ScheduleCubit.firstDay)
+                          ? () => days.shift(-1)
+                          : null),
                   Expanded(
                       child: Text(context.dateLabel(days.state),
                           textAlign: TextAlign.center,
@@ -63,7 +65,9 @@ class _PlannerScreenState extends State<PlannerScreen> {
                   IconButton(
                       tooltip: t('Next day', 'اليوم التالي'),
                       icon: const Icon(Icons.chevron_right),
-                      onPressed: () => days.shift(1))
+                      onPressed: days.state.isBefore(ScheduleCubit.lastDay)
+                          ? () => days.shift(1)
+                          : null)
                 ]),
                 AppButton(
                     kind: ButtonKind.secondary,

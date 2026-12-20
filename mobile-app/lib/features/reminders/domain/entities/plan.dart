@@ -16,6 +16,7 @@ class PlanEntry {
       this.kind = EntryKind.reminder,
       this.category = Category.personal,
       this.high = false,
+      this.untouchedSample = false,
       this.progress = Progress.scheduled,
       this.arabic})
       : utc = at.toUtc();
@@ -26,6 +27,7 @@ class PlanEntry {
   final Category category;
   final Progress progress;
   final bool high;
+  final bool untouchedSample;
   DateTime get local => utc.toLocal();
   bool get done => progress == Progress.completed;
   bool onDay(DateTime date) {
@@ -79,9 +81,7 @@ class Plan {
     final result = <Notice>[];
     for (final item in entries) {
       final due = !item.done && !item.utc.isAfter(now);
-      if (item.id.startsWith('seed') &&
-          !due &&
-          item.progress == Progress.scheduled) {
+      if (item.untouchedSample && !due) {
         continue;
       }
       result.add(Notice('${item.id}:${due ? 'due' : item.progress.name}',

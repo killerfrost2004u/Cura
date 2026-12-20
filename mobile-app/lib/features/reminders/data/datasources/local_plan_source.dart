@@ -60,24 +60,28 @@ class MockPlanSource {
     return Plan(entries: [
       PlanEntry(
           id: 'seedR1',
+          untouchedSample: true,
           title: 'Take morning medication',
           arabic: 'موعد دواء الصباح',
           at: at(9),
           category: Category.medication),
       PlanEntry(
           id: 'seedR2',
+          untouchedSample: true,
           title: 'Drink a glass of water',
           arabic: 'اشرب كوبًا من الماء',
           at: at(11, 30),
           category: Category.wellness),
       PlanEntry(
           id: 'seedE1',
+          untouchedSample: true,
           title: 'Morning check-in',
           arabic: 'متابعة الصباح',
           at: at(8),
           kind: EntryKind.event),
       PlanEntry(
           id: 'seedE2',
+          untouchedSample: true,
           title: 'Afternoon walk',
           arabic: 'نزهة بعد الظهر',
           at: at(15),
