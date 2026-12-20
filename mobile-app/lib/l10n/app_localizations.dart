@@ -572,6 +572,47 @@ abstract class AppLocalizations {
   String get adhdSaveError;
   String get adhdRetry;
   String get adhdTemporary;
+  String get focusTitle;
+  String get moodTitle;
+  String get progressTitle;
+  String get timerTitle;
+  String get timerFocus;
+  String get timerShort;
+  String get timerLong;
+  String get timerStart;
+  String get timerPause;
+  String get timerResume;
+  String get timerReset;
+  String get timerMinutes;
+  String get timerRemaining;
+  String get timerFinished;
+  String get timerPaused;
+  String get timerRunning;
+  String get timerReady;
+  String get timerAmbient;
+  String get sessionTotal;
+  String get progressPeriod;
+  String get progressTasks;
+  String get progressRest;
+  String get checkFocus;
+  String get checkMood;
+  String get checkReflection;
+  String get checkNotes;
+  String get checkSave;
+  String get checkSaved;
+  String get checkRecent;
+  String get checkEmpty;
+  String get checkRequired;
+  String get checkLight;
+  String get checkSteady;
+  String get checkDeep;
+  String get checkStruggling;
+  String get checkLow;
+  String get checkOkay;
+  String get checkGood;
+  String get checkGreat;
+  String get timerError;
+  String get checkError;
 }
 
 class _AppLocalizationsDelegate

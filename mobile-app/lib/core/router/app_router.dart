@@ -1,3 +1,9 @@
+import '../../features/focus/presentation/focus_cubit.dart';
+import '../../features/focus/presentation/timer_screen.dart';
+import '../../features/mood_tracking/domain/check_ins.dart';
+import '../../features/mood_tracking/presentation/check_cubit.dart';
+import '../../features/mood_tracking/presentation/check_screen.dart';
+import '../../features/adhd/presentation/screens/progress_screen.dart';
 import '../../features/ai_assistant/presentation/cubit/assistant_cubits.dart';
 import '../../features/app_control/presentation/cubit/app_control_cubit.dart';
 import '../../features/ai_assistant/presentation/screens/chat_screen.dart';
@@ -56,6 +62,12 @@ GoRouter get appRouter => GetIt.instance<GoRouter>();
 
 GoRouter createAppRouter(
     AuthCubit authCubit, GoRouterRefreshStream refresh, ModeCubit modes) {
+  bool denied(String path, AppMode mode) =>
+      (RouteNames.adhdOnly.contains(path) && mode != AppMode.adhd) ||
+      (RouteNames.normalOnly.contains(path) && mode != AppMode.normal) ||
+      (path == RouteNames.timer &&
+          mode != AppMode.normal &&
+          mode != AppMode.adhd);
   return GoRouter(
     initialLocation: RouteNames.splash,
     refreshListenable: refresh,
@@ -104,14 +116,7 @@ GoRouter createAppRouter(
         if (mode.saving && RouteNames.isPublicAuthRoute(location)) return null;
         return setup(RouteNames.modes);
       }
-      if (RouteNames.adhdOnly.contains(location) &&
-          mode.selected != AppMode.adhd) {
-        return RouteNames.home;
-      }
-      if (RouteNames.normalOnly.contains(location) &&
-          mode.selected != AppMode.normal) {
-        return RouteNames.home;
-      }
+      if (denied(location, mode.selected!)) return RouteNames.home;
       if (RouteNames.isPublicAuthRoute(location)) {
         return resume ?? RouteNames.home;
       }
@@ -162,10 +167,7 @@ GoRouter createAppRouter(
             // A protected deep link can arrive before restoration completes.
             if (auth.status != AuthStatus.authenticated ||
                 selected == null ||
-                (RouteNames.normalOnly.contains(path) &&
-                    selected != AppMode.normal) ||
-                (RouteNames.adhdOnly.contains(path) &&
-                    selected != AppMode.adhd) ||
+                denied(path, selected) ||
                 modes.state.needsPrivacy) {
               return const Scaffold(
                 body: Center(child: CircularProgressIndicator()),
@@ -175,32 +177,48 @@ GoRouter createAppRouter(
               currentLocation: path,
               child: child,
             );
-            if (selected == AppMode.adhd) {
-              return BlocProvider(
-                  key: ValueKey((
-                    AppMode.adhd,
-                    auth.user!.id,
-                    auth.user!.email,
-                    GetIt.instance<AuthSessionService>().generation
-                  )),
-                  create: (_) => GetIt.instance<AdhdCubit>()..load(),
-                  child: shell);
+            if (selected != AppMode.adhd && selected != AppMode.normal) {
+              return shell;
             }
-            if (selected != AppMode.normal) return shell;
-            return BlocProvider(
+            return MultiBlocProvider(
                 key: ValueKey((
+                  selected,
                   auth.user!.id,
                   auth.user!.email,
                   GetIt.instance<AuthSessionService>().generation
                 )),
-                create: (_) => GetIt.instance<PlannerCubit>()
-                  ..watchClock()
-                  ..load(),
-                child: BlocProvider(
-                    create: (_) => GetIt.instance<ChatCubit>(), child: shell));
+                providers: [
+                  BlocProvider(
+                      create: (_) => GetIt.instance<FocusCubit>()..load(),
+                      lazy: false),
+                  if (selected == AppMode.adhd) ...[
+                    BlocProvider(
+                        create: (_) => GetIt.instance<AdhdCubit>()..load()),
+                    BlocProvider(
+                        create: (_) => GetIt.instance<CheckCubit>()..load()),
+                  ] else ...[
+                    BlocProvider(
+                        create: (_) => GetIt.instance<PlannerCubit>()
+                          ..watchClock()
+                          ..load()),
+                    BlocProvider(create: (_) => GetIt.instance<ChatCubit>()),
+                  ]
+                ],
+                child: shell);
           },
         ),
         routes: [
+          GoRoute(
+              path: RouteNames.timer, builder: (_, __) => const TimerScreen()),
+          GoRoute(
+              path: RouteNames.progress,
+              builder: (_, __) => const ProgressScreen()),
+          GoRoute(
+              path: RouteNames.focus,
+              builder: (_, __) => const CheckScreen(CheckKind.focus)),
+          GoRoute(
+              path: RouteNames.mood,
+              builder: (_, __) => const CheckScreen(CheckKind.mood)),
           GoRoute(
               path: RouteNames.planner,
               builder: (_, __) => const TaskPlannerScreen()),

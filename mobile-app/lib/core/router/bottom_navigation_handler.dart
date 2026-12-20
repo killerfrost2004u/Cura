@@ -68,6 +68,7 @@ class BottomNavigationHandler {
             id: 'timer',
             label: l10n.navTimer,
             icon: Icons.timer_outlined,
+            routePath: RouteNames.timer,
           ),
         ];
       case AppMode.care:
@@ -138,7 +139,25 @@ class BottomNavigationHandler {
             icon: Icons.checklist,
             routePath: RouteNames.planner),
         CuraNavDestination(
-            id: 'timer', label: l10n.navTimer, icon: Icons.timer_outlined),
+            id: 'timer',
+            label: l10n.navTimer,
+            icon: Icons.timer_outlined,
+            routePath: RouteNames.timer),
+        CuraNavDestination(
+            id: 'progress',
+            label: l10n.progressTitle,
+            icon: Icons.show_chart,
+            routePath: RouteNames.progress),
+        CuraNavDestination(
+            id: 'focus',
+            label: l10n.focusTitle,
+            icon: Icons.monitor_heart_outlined,
+            routePath: RouteNames.focus),
+        CuraNavDestination(
+            id: 'mood',
+            label: l10n.moodTitle,
+            icon: Icons.sentiment_satisfied_alt,
+            routePath: RouteNames.mood),
         CuraNavDestination(
             id: 'brain',
             label: l10n.brainDump,

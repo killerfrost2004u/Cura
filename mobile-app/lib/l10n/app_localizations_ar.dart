@@ -379,4 +379,127 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0 راجع لوحة المعلومات للتفاصيل.';
   }
+
+  @override
+  String get focusTitle => 'مستويات التركيز';
+
+  @override
+  String get moodTitle => 'تسجيل المزاج';
+
+  @override
+  String get progressTitle => 'التقدم اليومي';
+
+  @override
+  String get timerTitle => 'مؤقت التركيز';
+
+  @override
+  String get timerFocus => 'تركيز';
+
+  @override
+  String get timerShort => 'استراحة قصيرة';
+
+  @override
+  String get timerLong => 'استراحة طويلة';
+
+  @override
+  String get timerStart => 'بدء';
+
+  @override
+  String get timerPause => 'إيقاف مؤقت';
+
+  @override
+  String get timerResume => 'متابعة';
+
+  @override
+  String get timerReset => 'إعادة ضبط';
+
+  @override
+  String get timerMinutes => 'دقائق التركيز';
+
+  @override
+  String get timerRemaining => 'الوقت المتبقي';
+
+  @override
+  String get timerFinished => 'انتهت الفترة';
+
+  @override
+  String get timerPaused => 'متوقف مؤقتًا';
+
+  @override
+  String get timerRunning => 'قيد التشغيل';
+
+  @override
+  String get timerReady => 'جاهز';
+
+  @override
+  String get timerAmbient => 'الصوت المحيطي غير متاح';
+
+  @override
+  String get sessionTotal => 'جلسات تركيز مكتملة';
+
+  @override
+  String get progressPeriod => 'كل الفترات · يشمل جميع المهام المحفوظة وجلسات التركيز المكتملة';
+
+  @override
+  String get progressTasks => 'مهام مكتملة';
+
+  @override
+  String get progressRest => 'الخطوات الصغيرة مهمة. خذ استراحة إذا احتجت إليها.';
+
+  @override
+  String get checkFocus => 'ما مدى شعورك بالتركيز؟';
+
+  @override
+  String get checkMood => 'كيف تشعر؟';
+
+  @override
+  String get checkReflection => 'للتأمل الشخصي فقط، وليس مقياسًا سريريًا.';
+
+  @override
+  String get checkNotes => 'ملاحظات اختيارية';
+
+  @override
+  String get checkSave => 'احفظ التسجيل';
+
+  @override
+  String get checkSaved => 'تم حفظ التسجيل';
+
+  @override
+  String get checkRecent => 'التسجيلات الأخيرة';
+
+  @override
+  String get checkEmpty => 'لا توجد تسجيلات بعد.';
+
+  @override
+  String get checkRequired => 'اختر أحد الخيارات للحفظ.';
+
+  @override
+  String get checkLight => 'خفيف';
+
+  @override
+  String get checkSteady => 'مستقر';
+
+  @override
+  String get checkDeep => 'عميق';
+
+  @override
+  String get checkStruggling => 'أواجه صعوبة';
+
+  @override
+  String get checkLow => 'محبط';
+
+  @override
+  String get checkOkay => 'لا بأس';
+
+  @override
+  String get checkGood => 'بخير';
+
+  @override
+  String get checkGreat => 'ممتاز';
+
+  @override
+  String get timerError => 'تعذّر تحميل المؤقت أو حفظه. أعد المحاولة لاستعادة المؤقت المحفوظ.';
+
+  @override
+  String get checkError => 'تعذّر تحميل التسجيلات أو حفظها. حاول مرة أخرى.';
 }

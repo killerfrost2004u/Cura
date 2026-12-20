@@ -15,7 +15,7 @@ extension ShortcutDisplay on Shortcut {
         Shortcut.chat => RouteNames.chat,
         Shortcut.apps => RouteNames.apps,
         Shortcut.reminders => RouteNames.reminders,
-        Shortcut.timer => null
+        Shortcut.timer => RouteNames.timer
       };
   String title(BuildContext c) => switch (this) {
         Shortcut.reminders => c.t('Set a reminder', 'ضبط تذكير'),
