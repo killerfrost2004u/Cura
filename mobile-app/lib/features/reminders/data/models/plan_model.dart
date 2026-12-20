@@ -9,6 +9,10 @@ class PlanModel {
         entries: (data['entries'] as List).cast<Map<String, dynamic>>().map(
             (e) => PlanEntry(
                 id: e['id'] as String,
+                // Earlier records identified untouched samples by ID alone.
+                untouchedSample: e['untouchedSample'] as bool? ??
+                    ((e['id'] as String).startsWith('seed') &&
+                        e['progress'] == Progress.scheduled.name),
                 title: e['title'] as String,
                 arabic: e['ar'] as String?,
                 at: DateTime.parse(e['utc'] as String),
@@ -27,6 +31,7 @@ class PlanModel {
           for (final item in value.entries)
             {
               'id': item.id,
+              'untouchedSample': item.untouchedSample,
               'title': item.title,
               'ar': item.arabic,
               'utc': item.utc.toIso8601String(),

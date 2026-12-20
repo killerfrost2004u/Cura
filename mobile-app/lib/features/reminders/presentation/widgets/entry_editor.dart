@@ -10,8 +10,8 @@ import 'plan_widgets.dart';
 Future<DateTime?> pickDay(BuildContext context, DateTime day) => showDatePicker(
     context: context,
     initialDate: day,
-    firstDate: DateTime(1900),
-    lastDate: DateTime(2200, 12, 31));
+    firstDate: ScheduleCubit.firstDay,
+    lastDate: ScheduleCubit.lastDay);
 
 class EntryEditor extends StatefulWidget {
   const EntryEditor(

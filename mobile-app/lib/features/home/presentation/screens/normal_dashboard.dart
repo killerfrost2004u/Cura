@@ -19,7 +19,16 @@ class NormalDashboard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.t;
-    final name = context.watch<AuthCubit>().state.user?.name ?? '';
+    final userName = context.watch<AuthCubit>().state.user?.name.trim() ?? '';
+    final name = userName.isEmpty ? t('Alex', 'أليكس') : userName;
+    Widget footnote(IconData icon, String label) =>
+        Row(mainAxisSize: MainAxisSize.min, children: [
+          Icon(icon, size: 16, color: context.curaMuted),
+          const SizedBox(width: 6),
+          Flexible(
+              child: Text(label,
+                  style: TextStyle(color: context.curaMuted, fontSize: 13)))
+        ]);
     return PlanPage(content: (state, plan) {
       final now = state.now;
       final greeting = now.hour < 12
@@ -107,14 +116,14 @@ class NormalDashboard extends StatelessWidget {
             spacing: 12,
             runSpacing: 8,
             children: [
-              Text(
+              footnote(
+                  Icons.air,
                   t('Designed to support, not diagnose.',
-                      'صُمم للدعم لا للتشخيص.'),
-                  style: TextStyle(color: context.curaMuted, fontSize: 13)),
-              Text(
+                      'صُمم للدعم لا للتشخيص.')),
+              footnote(
+                  Icons.access_time,
                   t('Local preview · Simulated data',
-                      'معاينة محلية · بيانات محاكاة'),
-                  style: TextStyle(color: context.curaMuted, fontSize: 13))
+                      'معاينة محلية · بيانات محاكاة'))
             ]),
         Text(t('Your day, made easier', 'يومك أسهل'),
             style: Theme.of(context).textTheme.titleMedium),
@@ -421,12 +430,33 @@ class _Device extends StatelessWidget {
                   width: 64,
                   height: 64,
                   decoration: BoxDecoration(
+                      border: Border.all(color: AppColors.avatarSlateBlue),
                       borderRadius: BorderRadius.circular(15),
                       gradient: const LinearGradient(colors: [
                         AppColors.hardwareDeviceStart,
                         AppColors.hardwareDeviceEnd
                       ])),
-                  child: const Center(child: CuraOrb(50, cycles: 2))),
+                  child: Stack(alignment: Alignment.center, children: [
+                    Container(
+                        width: 52,
+                        height: 52,
+                        decoration: BoxDecoration(
+                            border:
+                                Border.all(color: AppColors.avatarDeviceTeal),
+                            borderRadius: BorderRadius.circular(12),
+                            gradient: const LinearGradient(
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                                colors: [
+                                  AppColors.deviceFrameStart,
+                                  AppColors.deviceFrameEnd
+                                ])),
+                        child: const CuraOrb(50, cycles: 2)),
+                    const Positioned(
+                        bottom: 2,
+                        child: Icon(Icons.circle,
+                            size: 4, color: AppColors.orbMint))
+                  ])),
               Expanded(
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -451,7 +481,7 @@ class _Device extends StatelessWidget {
                 children: [
                   PlanBadge(t('Demo connected', 'اتصال تجريبي')),
                   const Icon(Icons.battery_full, size: 18),
-                  const Text('82%'),
+                  Text(context.language == 'ar' ? '٨٢٪' : '82%'),
                   const Icon(Icons.wifi, size: 18)
                 ])
           ])
