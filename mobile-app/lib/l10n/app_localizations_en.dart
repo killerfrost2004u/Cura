@@ -175,4 +175,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unknownError => 'Something went wrong. Please try again.';
+
+  @override
+  String get appControl => 'App control';
+
+  @override
+  String get voiceTitle => 'Voice assistant';
+
+  @override
+  String get chatTitle => 'AI chat';
+
+  @override
+  String get scripted => 'Scripted responses';
+
+  @override
+  String get newChat => 'New conversation';
+
+  @override
+  String get chatEmpty => 'Choose a prompt to start the demo.';
+
+  @override
+  String get preparing => 'Preparing a demo reply…';
+
+  @override
+  String get replyFailed =>
+      'Demo reply failed. Turn off the error scenario and send again.';
+
+  @override
+  String get mySchedule => 'My schedule';
+
+  @override
+  String get schedulePrompt => 'What’s on my schedule?';
+
+  @override
+  String get voiceSample => 'Use voice sample';
+
+  @override
+  String get voicePrompt => 'Read my reminders';
+
+  @override
+  String get compose => 'Message CURA…';
+
+  @override
+  String get sendMessage => 'Send message';
+
+  @override
+  String get simulateFailure => 'Simulate unavailable service';
+
+  @override
+  String demoReply(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Demo reply: You have $count open reminders today.',
+      one: 'Demo reply: You have one open reminder today.',
+      zero: 'Demo reply: You have no open reminders today.',
+    );
+    return '$_temp0 Check your dashboard for details.';
+  }
 }

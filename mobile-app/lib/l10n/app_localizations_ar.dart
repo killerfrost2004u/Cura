@@ -174,4 +174,65 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get unknownError => 'حدث خطأ ما. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get appControl => 'التحكم بالتطبيقات';
+
+  @override
+  String get voiceTitle => 'المساعد الصوتي';
+
+  @override
+  String get chatTitle => 'محادثة المساعد';
+
+  @override
+  String get scripted => 'ردود معدّة مسبقًا';
+
+  @override
+  String get newChat => 'محادثة جديدة';
+
+  @override
+  String get chatEmpty => 'اختر اقتراحًا لبدء التجربة.';
+
+  @override
+  String get preparing => 'جارٍ تجهيز رد تجريبي…';
+
+  @override
+  String get replyFailed =>
+      'تعذر الرد التجريبي. أوقف سيناريو الخطأ وأعد الإرسال.';
+
+  @override
+  String get mySchedule => 'جدولي';
+
+  @override
+  String get schedulePrompt => 'ما مواعيدي اليوم؟';
+
+  @override
+  String get voiceSample => 'استخدام عينة صوتية';
+
+  @override
+  String get voicePrompt => 'اقرأ تذكيراتي';
+
+  @override
+  String get compose => 'أرسل رسالة إلى CURA…';
+
+  @override
+  String get sendMessage => 'إرسال الرسالة';
+
+  @override
+  String get simulateFailure => 'محاكاة خدمة غير متاحة';
+
+  @override
+  String demoReply(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'رد تجريبي: لديك $count تذكير مفتوح اليوم.',
+      many: 'رد تجريبي: لديك $count تذكيرًا مفتوحًا اليوم.',
+      few: 'رد تجريبي: لديك $count تذكيرات مفتوحة اليوم.',
+      two: 'رد تجريبي: لديك تذكيران مفتوحان اليوم.',
+      one: 'رد تجريبي: لديك تذكير واحد مفتوح اليوم.',
+      zero: 'رد تجريبي: لا توجد تذكيرات مفتوحة اليوم.',
+    );
+    return '$_temp0 راجع لوحة المعلومات للتفاصيل.';
+  }
 }

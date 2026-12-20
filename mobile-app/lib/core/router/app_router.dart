@@ -1,3 +1,9 @@
+import '../../features/ai_assistant/presentation/cubit/assistant_cubits.dart';
+import '../../features/app_control/presentation/cubit/app_control_cubit.dart';
+import '../../features/ai_assistant/presentation/screens/chat_screen.dart';
+import '../../features/ai_assistant/presentation/screens/voice_assistant_screen.dart';
+import '../../features/app_control/presentation/screens/app_control_screen.dart';
+import '../services/auth_session_service.dart';
 import '../../features/home/presentation/screens/quick_actions_screen.dart';
 import '../../features/notifications/presentation/screens/notifications_screen.dart';
 import '../../features/reminders/presentation/screens/planner_screen.dart';
@@ -158,14 +164,31 @@ GoRouter createAppRouter(
             );
             if (modes.state.selected != AppMode.normal) return shell;
             return BlocProvider(
-                key: ValueKey((auth.user!.id, auth.user!.email)),
+                key: ValueKey((
+                  auth.user!.id,
+                  auth.user!.email,
+                  GetIt.instance<AuthSessionService>().generation
+                )),
                 create: (_) => GetIt.instance<PlannerCubit>()
                   ..watchClock()
                   ..load(),
-                child: shell);
+                child: BlocProvider(
+                    create: (_) => GetIt.instance<ChatCubit>(), child: shell));
           },
         ),
         routes: [
+          GoRoute(
+              path: RouteNames.chat, builder: (_, __) => const ChatScreen()),
+          GoRoute(
+              path: RouteNames.voice,
+              builder: (_, __) => BlocProvider(
+                  create: (_) => GetIt.instance<VoiceAssistantCubit>(),
+                  child: const VoiceAssistantScreen())),
+          GoRoute(
+              path: RouteNames.apps,
+              builder: (_, __) => BlocProvider(
+                  create: (_) => GetIt.instance<AppControlCubit>(),
+                  child: const AppControlScreen())),
           GoRoute(
               path: RouteNames.actions,
               builder: (_, __) => const QuickActionsScreen()),

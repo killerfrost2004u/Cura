@@ -61,5 +61,28 @@
   "loginFailed": "Login failed.",
   "registrationFailed": "Registration failed.",
   "invalidInput": "Invalid input.",
-  "unknownError": "Something went wrong. Please try again."
+  "unknownError": "Something went wrong. Please try again.",
+  "appControl": "App control",
+  "voiceTitle": "Voice assistant",
+  "chatTitle": "AI chat",
+  "scripted": "Scripted responses",
+  "newChat": "New conversation",
+  "chatEmpty": "Choose a prompt to start the demo.",
+  "preparing": "Preparing a demo reply…",
+  "replyFailed": "Demo reply failed. Turn off the error scenario and send again.",
+  "mySchedule": "My schedule",
+  "schedulePrompt": "What’s on my schedule?",
+  "voiceSample": "Use voice sample",
+  "voicePrompt": "Read my reminders",
+  "compose": "Message CURA…",
+  "sendMessage": "Send message",
+  "simulateFailure": "Simulate unavailable service",
+  "demoReply": "{count, plural, =0{Demo reply: You have no open reminders today.} =1{Demo reply: You have one open reminder today.} other{Demo reply: You have {count} open reminders today.}} Check your dashboard for details.",
+  "@demoReply": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

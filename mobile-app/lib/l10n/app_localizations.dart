@@ -427,6 +427,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Please try again.'**
   String get unknownError;
+
+  /// No description provided for @appControl.
+  ///
+  /// In en, this message translates to:
+  /// **'App control'**
+  String get appControl;
+
+  /// No description provided for @voiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice assistant'**
+  String get voiceTitle;
+
+  /// No description provided for @chatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI chat'**
+  String get chatTitle;
+
+  /// No description provided for @scripted.
+  ///
+  /// In en, this message translates to:
+  /// **'Scripted responses'**
+  String get scripted;
+
+  /// No description provided for @newChat.
+  ///
+  /// In en, this message translates to:
+  /// **'New conversation'**
+  String get newChat;
+
+  /// No description provided for @chatEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a prompt to start the demo.'**
+  String get chatEmpty;
+
+  /// No description provided for @preparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing a demo reply…'**
+  String get preparing;
+
+  /// No description provided for @replyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo reply failed. Turn off the error scenario and send again.'**
+  String get replyFailed;
+
+  /// No description provided for @mySchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'My schedule'**
+  String get mySchedule;
+
+  /// No description provided for @schedulePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'What’s on my schedule?'**
+  String get schedulePrompt;
+
+  /// No description provided for @voiceSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Use voice sample'**
+  String get voiceSample;
+
+  /// No description provided for @voicePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Read my reminders'**
+  String get voicePrompt;
+
+  /// No description provided for @compose.
+  ///
+  /// In en, this message translates to:
+  /// **'Message CURA…'**
+  String get compose;
+
+  /// No description provided for @sendMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Send message'**
+  String get sendMessage;
+
+  /// No description provided for @simulateFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate unavailable service'**
+  String get simulateFailure;
+
+  /// No description provided for @demoReply.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Demo reply: You have no open reminders today.} =1{Demo reply: You have one open reminder today.} other{Demo reply: You have {count} open reminders today.}} Check your dashboard for details.'**
+  String demoReply(int count);
 }
 
 class _AppLocalizationsDelegate

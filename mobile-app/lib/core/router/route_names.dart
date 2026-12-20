@@ -19,7 +19,16 @@ class RouteNames {
   static const actions = '/actions';
   static const reminders = '/reminders';
   static const schedule = '/schedule';
-  static const normalOnly = {actions, reminders, schedule, notifications};
+  static const voice = '/voice', chat = '/chat', apps = '/apps';
+  static const normalOnly = {
+    voice,
+    chat,
+    apps,
+    actions,
+    reminders,
+    schedule,
+    notifications
+  };
   static const notifications = '/notifications';
 
   static bool isPublicAuthRoute(String location) {

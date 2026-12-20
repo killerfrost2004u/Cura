@@ -1,3 +1,4 @@
+import '../../../../core/widgets/cura_wave.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -164,9 +165,7 @@ class _AssistantHero extends StatelessWidget {
           AppButton(
               label: t('Talk to CURA', 'تحدّث إلى CURA'),
               icon: Icons.mic_none,
-              onPressed: () => context.feedback(t(
-                  'Voice and AI are unavailable in this local preview.',
-                  'الصوت والذكاء الاصطناعي غير متاحين في هذه المعاينة المحلية.')))
+              onPressed: () => context.push(RouteNames.voice))
         ]);
     return Container(
         clipBehavior: Clip.antiAlias,
@@ -191,42 +190,7 @@ class _AssistantHero extends StatelessWidget {
                   final wide = box.maxWidth > 540;
                   final art = Column(mainAxisSize: MainAxisSize.min, children: [
                     const CuraOrb(320, cycles: 2),
-                    if (wide)
-                      Wrap(
-                          spacing: 3,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          children: [
-                            for (final h in const [
-                              4,
-                              7,
-                              12,
-                              19,
-                              10,
-                              26,
-                              15,
-                              32,
-                              22,
-                              38,
-                              20,
-                              29,
-                              13,
-                              21,
-                              10,
-                              15,
-                              7,
-                              4,
-                              8,
-                              4,
-                              2
-                            ])
-                              Container(
-                                  width: 2,
-                                  height: h.toDouble(),
-                                  decoration: BoxDecoration(
-                                      color: context.curaCyan
-                                          .withValues(alpha: .65),
-                                      borderRadius: BorderRadius.circular(3)))
-                          ])
+                    if (wide) const CuraWave()
                   ]);
                   final room = box.maxWidth >=
                       MediaQuery.textScalerOf(context).scale(332);
