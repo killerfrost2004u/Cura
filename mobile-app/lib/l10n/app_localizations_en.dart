@@ -377,4 +377,127 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0 Check your dashboard for details.';
   }
+
+  @override
+  String get focusTitle => 'Focus levels';
+
+  @override
+  String get moodTitle => 'Mood check-in';
+
+  @override
+  String get progressTitle => 'Daily progress';
+
+  @override
+  String get timerTitle => 'Focus timer';
+
+  @override
+  String get timerFocus => 'Focus';
+
+  @override
+  String get timerShort => 'Short break';
+
+  @override
+  String get timerLong => 'Long break';
+
+  @override
+  String get timerStart => 'Start';
+
+  @override
+  String get timerPause => 'Pause';
+
+  @override
+  String get timerResume => 'Resume';
+
+  @override
+  String get timerReset => 'Reset';
+
+  @override
+  String get timerMinutes => 'Focus minutes';
+
+  @override
+  String get timerRemaining => 'Time remaining';
+
+  @override
+  String get timerFinished => 'Interval complete';
+
+  @override
+  String get timerPaused => 'Paused';
+
+  @override
+  String get timerRunning => 'Running';
+
+  @override
+  String get timerReady => 'Ready';
+
+  @override
+  String get timerAmbient => 'Ambient sound is unavailable';
+
+  @override
+  String get sessionTotal => 'Focus sessions completed';
+
+  @override
+  String get progressPeriod => 'All time · Includes all saved tasks and completed focus sessions';
+
+  @override
+  String get progressTasks => 'Tasks completed';
+
+  @override
+  String get progressRest => 'Small steps count. Take a break if you need one.';
+
+  @override
+  String get checkFocus => 'How focused do you feel?';
+
+  @override
+  String get checkMood => 'How are you feeling?';
+
+  @override
+  String get checkReflection => 'For your reflection only, not a clinical measurement.';
+
+  @override
+  String get checkNotes => 'Optional notes';
+
+  @override
+  String get checkSave => 'Save check-in';
+
+  @override
+  String get checkSaved => 'Check-in saved';
+
+  @override
+  String get checkRecent => 'Recent check-ins';
+
+  @override
+  String get checkEmpty => 'No check-ins yet.';
+
+  @override
+  String get checkRequired => 'Choose an option to save.';
+
+  @override
+  String get checkLight => 'Light';
+
+  @override
+  String get checkSteady => 'Steady';
+
+  @override
+  String get checkDeep => 'Deep';
+
+  @override
+  String get checkStruggling => 'Struggling';
+
+  @override
+  String get checkLow => 'Low';
+
+  @override
+  String get checkOkay => 'Okay';
+
+  @override
+  String get checkGood => 'Good';
+
+  @override
+  String get checkGreat => 'Great';
+
+  @override
+  String get timerError => 'Couldn’t load or save the timer. Retry to restore the saved timer.';
+
+  @override
+  String get checkError => 'Couldn’t load or save check-ins. Please try again.';
 }

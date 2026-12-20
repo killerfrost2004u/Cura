@@ -1,3 +1,10 @@
+import '../services/secure_collection.dart';
+import '../../features/focus/domain/focus_timer.dart';
+import '../../features/focus/data/local_focus_repository.dart';
+import '../../features/focus/presentation/focus_cubit.dart';
+import '../../features/mood_tracking/domain/check_ins.dart';
+import '../../features/mood_tracking/data/local_check_repository.dart';
+import '../../features/mood_tracking/presentation/check_cubit.dart';
 import '../../features/ai_assistant/presentation/cubit/assistant_cubits.dart';
 import '../../features/app_control/presentation/cubit/app_control_cubit.dart';
 import '../../features/ai_assistant/domain/repositories/assistant_repository.dart';
@@ -76,6 +83,36 @@ Future<void> initServiceLocator({
         ? 'demo.${user.email.trim().toLowerCase()}'
         : 'live.${user.id}';
   }
+
+  bool Function() guard(String account, {required bool shared}) {
+    final sessions = sl<AuthSessionService>();
+    final snapshot = sessions.capture();
+    final modes = sl<ModeCubit>();
+    final mode = modes.state.selected;
+    return () =>
+        sessions.isCurrent(snapshot) &&
+        !modes.state.needsPrivacy &&
+        modes.state.selected == mode &&
+        (mode == AppMode.adhd || shared && mode == AppMode.normal) &&
+        sl<AuthCubit>().state.user != null &&
+        activeAccount() == account;
+  }
+
+  sl.registerLazySingleton<FocusRepository>(() =>
+      LocalFocusRepository(SecureCollection(sl(), LocalFocusRepository.key)));
+  sl.registerLazySingleton(
+      () => ManageTimer(sl(), () => DateTime.now().millisecondsSinceEpoch));
+  sl.registerFactory(() {
+    final account = activeAccount();
+    return FocusCubit(sl(), account, guard(account, shared: true));
+  });
+  sl.registerLazySingleton<CheckRepository>(() =>
+      LocalCheckRepository(SecureCollection(sl(), LocalCheckRepository.key)));
+  sl.registerLazySingleton(() => ManageChecks(sl(), DateTime.now));
+  sl.registerFactory(() {
+    final account = activeAccount();
+    return CheckCubit(sl(), account, guard(account, shared: false));
+  });
 
   sl.registerLazySingleton(() => LocalAdhdSource(sl()));
   sl.registerLazySingleton(() => const MockAdhdSource());

@@ -28,6 +28,9 @@ class AppShell extends StatelessWidget {
         normal: context.read<ModeCubit>().state.selected == AppMode.normal);
     showModalBottomSheet<void>(
       context: context,
+      isScrollControlled:
+          context.read<ModeCubit>().state.selected == AppMode.adhd,
+      useSafeArea: true,
       backgroundColor: context.curaSurface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(18)),

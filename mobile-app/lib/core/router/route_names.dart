@@ -21,7 +21,11 @@ class RouteNames {
   static const schedule = '/schedule';
   static const voice = '/voice', chat = '/chat', apps = '/apps';
   static const planner = '/planner', brain = '/brain';
-  static const adhdOnly = {planner, brain};
+  static const timer = '/timer',
+      focus = '/focus',
+      mood = '/mood',
+      progress = '/progress';
+  static const adhdOnly = {planner, brain, focus, mood, progress};
   static const normalOnly = {
     voice,
     chat,
@@ -50,7 +54,7 @@ class RouteNames {
     if (target == null || target.isEmpty) return false;
     if (!target.startsWith('/') || target.startsWith('//')) return false;
     // Only registered protected routes may be resumed after sign-in.
-    return const {home, settings, access, ...adhdOnly, ...normalOnly}
+    return const {home, timer, settings, access, ...adhdOnly, ...normalOnly}
         .contains(Uri.tryParse(target)?.path);
   }
 }
