@@ -62,8 +62,12 @@ class CuraBottomNavBar extends StatelessWidget {
                           const SizedBox(height: 2),
                           Text(
                             item.label,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                            maxLines:
+                                destinations.first.id == 'current' ? null : 1,
+                            textAlign: TextAlign.center,
+                            overflow: destinations.first.id == 'current'
+                                ? TextOverflow.visible
+                                : TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,

@@ -8,6 +8,9 @@ import '../../features/home/presentation/screens/quick_actions_screen.dart';
 import '../../features/notifications/presentation/screens/notifications_screen.dart';
 import '../../features/reminders/presentation/screens/planner_screen.dart';
 import '../../features/reminders/presentation/cubit/planner_cubit.dart';
+import '../../features/adhd/presentation/cubit/adhd_cubit.dart';
+import '../../features/adhd/presentation/screens/task_planner_screen.dart';
+import '../../features/adhd/presentation/screens/brain_dump_screen.dart';
 import '../../features/onboarding/domain/entities/app_mode.dart';
 import '../../features/settings/presentation/screens/settings_screen.dart';
 import '../../features/settings/presentation/screens/accessibility_screen.dart';
@@ -101,6 +104,10 @@ GoRouter createAppRouter(
         if (mode.saving && RouteNames.isPublicAuthRoute(location)) return null;
         return setup(RouteNames.modes);
       }
+      if (RouteNames.adhdOnly.contains(location) &&
+          mode.selected != AppMode.adhd) {
+        return RouteNames.home;
+      }
       if (RouteNames.normalOnly.contains(location) &&
           mode.selected != AppMode.normal) {
         return RouteNames.home;
@@ -150,19 +157,36 @@ GoRouter createAppRouter(
         builder: (context, state, child) => BlocBuilder<AuthCubit, AuthState>(
           bloc: authCubit,
           builder: (context, auth) {
+            final selected = context.watch<ModeCubit>().state.selected;
+            final path = state.uri.path;
             // A protected deep link can arrive before restoration completes.
             if (auth.status != AuthStatus.authenticated ||
-                modes.state.selected == null ||
+                selected == null ||
+                (RouteNames.normalOnly.contains(path) &&
+                    selected != AppMode.normal) ||
+                (RouteNames.adhdOnly.contains(path) &&
+                    selected != AppMode.adhd) ||
                 modes.state.needsPrivacy) {
               return const Scaffold(
                 body: Center(child: CircularProgressIndicator()),
               );
             }
             final shell = AppShell(
-              currentLocation: state.matchedLocation,
+              currentLocation: path,
               child: child,
             );
-            if (modes.state.selected != AppMode.normal) return shell;
+            if (selected == AppMode.adhd) {
+              return BlocProvider(
+                  key: ValueKey((
+                    AppMode.adhd,
+                    auth.user!.id,
+                    auth.user!.email,
+                    GetIt.instance<AuthSessionService>().generation
+                  )),
+                  create: (_) => GetIt.instance<AdhdCubit>()..load(),
+                  child: shell);
+            }
+            if (selected != AppMode.normal) return shell;
             return BlocProvider(
                 key: ValueKey((
                   auth.user!.id,
@@ -177,6 +201,12 @@ GoRouter createAppRouter(
           },
         ),
         routes: [
+          GoRoute(
+              path: RouteNames.planner,
+              builder: (_, __) => const TaskPlannerScreen()),
+          GoRoute(
+              path: RouteNames.brain,
+              builder: (_, __) => const BrainDumpScreen()),
           GoRoute(
               path: RouteNames.chat, builder: (_, __) => const ChatScreen()),
           GoRoute(

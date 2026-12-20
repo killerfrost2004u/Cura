@@ -24,6 +24,7 @@ class AppShell extends StatelessWidget {
   void _openMoreSheet(BuildContext context, AppLocalizations l10n) {
     final items = BottomNavigationHandler.moreDestinations(l10n,
         simpleNav: context.read<AccessibilityCubit>().state.simpleNav,
+        adhd: context.read<ModeCubit>().state.selected == AppMode.adhd,
         normal: context.read<ModeCubit>().state.selected == AppMode.normal);
     showModalBottomSheet<void>(
       context: context,

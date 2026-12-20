@@ -1,4 +1,5 @@
 import 'normal_dashboard.dart';
+import '../../../adhd/presentation/screens/current_task_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -17,6 +18,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final mode = context.watch<ModeCubit>().state.selected ?? AppMode.normal;
     if (mode == AppMode.normal) return const NormalDashboard();
+    if (mode == AppMode.adhd) return const CurrentTaskScreen();
     final t = context.t;
     return Scaffold(
         appBar: AppBar(title: const Text('CURA'), actions: [

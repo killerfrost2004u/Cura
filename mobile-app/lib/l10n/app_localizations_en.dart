@@ -223,6 +223,150 @@ class AppLocalizationsEn extends AppLocalizations {
   String get simulateFailure => 'Simulate unavailable service';
 
   @override
+  String get adhdMode => 'ADHD';
+
+  @override
+  String get currentTask => 'Current task';
+
+  @override
+  String get taskPlanner => 'Task planner';
+
+  @override
+  String get brainDump => 'Brain dump';
+
+  @override
+  String get oneThing => 'ONE THING AT A TIME';
+
+  @override
+  String get caughtUp => 'You’re all caught up';
+
+  @override
+  String get smallStep => 'Start with one small step. There’s no rush.';
+
+  @override
+  String get startTask => 'Start task';
+
+  @override
+  String get pauseTask => 'Pause task';
+
+  @override
+  String get completeTask => 'Complete task';
+
+  @override
+  String get tasksCompleted => 'tasks completed';
+
+  @override
+  String get taskItems => 'Scheduled items';
+
+  @override
+  String get taskAdd => 'Add';
+
+  @override
+  String get taskEmpty => 'Nothing scheduled here yet.';
+
+  @override
+  String get taskMin => 'min';
+
+  @override
+  String get taskHighPriority => 'High priority';
+
+  @override
+  String get taskScheduled => 'Scheduled';
+
+  @override
+  String get taskCompleted => 'Completed';
+
+  @override
+  String get taskUndo => 'Undo';
+
+  @override
+  String get taskComplete => 'Complete';
+
+  @override
+  String get taskEdit => 'Edit';
+
+  @override
+  String get taskDetails => 'Edit details';
+
+  @override
+  String get taskName => 'Name';
+
+  @override
+  String get taskNameError => 'Enter a name.';
+
+  @override
+  String get taskCategory => 'Category';
+
+  @override
+  String get taskPersonal => 'Personal';
+
+  @override
+  String get taskMedication => 'Medication';
+
+  @override
+  String get taskWellness => 'Wellness';
+
+  @override
+  String get taskPriority => 'Priority';
+
+  @override
+  String get taskStandard => 'Standard';
+
+  @override
+  String get taskHigh => 'High';
+
+  @override
+  String get taskMinutes => 'Estimated minutes';
+
+  @override
+  String get taskMinutesError => 'Enter a whole number from 1 to 240.';
+
+  @override
+  String get taskSteps => 'Small steps';
+
+  @override
+  String get taskBreakdown => 'Use sample breakdown';
+
+  @override
+  String get taskSample => '1. Gather what you need\n2. Do the smallest useful step\n3. Review and close';
+
+  @override
+  String get taskSave => 'Save';
+
+  @override
+  String get taskDelete => 'Delete';
+
+  @override
+  String get thoughtPrompt => 'What’s on your mind?';
+
+  @override
+  String get thoughtSample => 'Plan a quiet afternoon';
+
+  @override
+  String get thoughtCapture => 'Capture thought';
+
+  @override
+  String get thoughtError => 'Enter a thought.';
+
+  @override
+  String get thoughtConvert => 'Turn into task';
+
+  @override
+  String get adhdLoading => 'Loading tasks and thoughts…';
+
+  @override
+  String get adhdLoadError => 'Couldn’t load tasks and thoughts.';
+
+  @override
+  String get adhdSaveError => 'Couldn’t save changes. Please try again.';
+
+  @override
+  String get adhdRetry => 'Retry';
+
+  @override
+  String get adhdTemporary => 'Secure storage unavailable. Changes are temporary.';
+
+  @override
   String demoReply(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
