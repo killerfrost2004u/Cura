@@ -10,6 +10,21 @@ class NormalPage extends StatelessWidget {
   final String title;
   final List<Widget> children;
   @override
+  Widget build(BuildContext context) =>
+      ModePage(title: title, children: children);
+}
+
+class ModePage extends StatelessWidget {
+  const ModePage(
+      {required this.title,
+      required this.children,
+      this.adhd = false,
+      this.root = false,
+      super.key});
+  final String title;
+  final List<Widget> children;
+  final bool adhd, root;
+  @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return SafeArea(
@@ -23,39 +38,64 @@ class NormalPage extends StatelessWidget {
                         ScrollViewKeyboardDismissBehavior.onDrag,
                     child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
-                        spacing: 14,
+                        spacing: adhd ? 12 : 14,
                         children: [
                           Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                BackButton(onPressed: () {
-                                  if (context.canPop()) {
-                                    context.pop();
-                                  } else {
-                                    context.go(RouteNames.home);
-                                  }
-                                }),
+                                if (root)
+                                  Text(l.appTitle,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleLarge
+                                          ?.copyWith(
+                                              fontWeight: FontWeight.bold,
+                                              color: context.curaMint))
+                                else
+                                  BackButton(onPressed: () {
+                                    if (context.canPop()) {
+                                      context.pop();
+                                    } else {
+                                      context.go(RouteNames.home);
+                                    }
+                                  }),
                                 IconButton(
                                     tooltip: l.openSettings,
                                     onPressed: () =>
                                         context.push(RouteNames.settings),
                                     icon: const Icon(Icons.settings_outlined))
                               ]),
-                          Wrap(
-                              spacing: 10,
-                              runSpacing: 6,
-                              crossAxisAlignment: WrapCrossAlignment.center,
-                              children: [
-                                CuraBadge(
-                                    context.t('Normal mode', 'الوضع العادي'),
-                                    context.curaMint),
-                                Semantics(
-                                    header: true,
-                                    child: Text(title,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .headlineSmall))
-                              ]),
+                          if (adhd)
+                            Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                spacing: 7,
+                                children: [
+                                  CuraBadge(l.adhdMode, context.curaViolet),
+                                  Semantics(
+                                      header: true,
+                                      child: Text(title,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .headlineSmall
+                                              ?.copyWith(
+                                                  fontWeight: FontWeight.bold)))
+                                ])
+                          else
+                            Wrap(
+                                spacing: 10,
+                                runSpacing: 6,
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                children: [
+                                  CuraBadge(
+                                      context.t('Normal mode', 'الوضع العادي'),
+                                      context.curaMint),
+                                  Semantics(
+                                      header: true,
+                                      child: Text(title,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .headlineSmall))
+                                ]),
                           ...children
                         ])))));
   }

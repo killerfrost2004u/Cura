@@ -222,6 +222,150 @@ class AppLocalizationsAr extends AppLocalizations {
   String get simulateFailure => 'محاكاة خدمة غير متاحة';
 
   @override
+  String get adhdMode => 'تشتت الانتباه';
+
+  @override
+  String get currentTask => 'المهمة الحالية';
+
+  @override
+  String get taskPlanner => 'مخطط المهام';
+
+  @override
+  String get brainDump => 'تدوين الأفكار';
+
+  @override
+  String get oneThing => 'شيء واحد في كل مرة';
+
+  @override
+  String get caughtUp => 'أنهيت جميع المهام';
+
+  @override
+  String get smallStep => 'ابدأ بخطوة صغيرة واحدة. لا داعي للعجلة.';
+
+  @override
+  String get startTask => 'ابدأ المهمة';
+
+  @override
+  String get pauseTask => 'أوقف المهمة مؤقتًا';
+
+  @override
+  String get completeTask => 'أكمل المهمة';
+
+  @override
+  String get tasksCompleted => 'مهام مكتملة';
+
+  @override
+  String get taskItems => 'العناصر المجدولة';
+
+  @override
+  String get taskAdd => 'إضافة';
+
+  @override
+  String get taskEmpty => 'لا توجد عناصر مجدولة هنا بعد.';
+
+  @override
+  String get taskMin => 'دقيقة';
+
+  @override
+  String get taskHighPriority => 'أولوية عالية';
+
+  @override
+  String get taskScheduled => 'مجدول';
+
+  @override
+  String get taskCompleted => 'مكتمل';
+
+  @override
+  String get taskUndo => 'تراجع';
+
+  @override
+  String get taskComplete => 'إكمال';
+
+  @override
+  String get taskEdit => 'تعديل';
+
+  @override
+  String get taskDetails => 'تعديل التفاصيل';
+
+  @override
+  String get taskName => 'الاسم';
+
+  @override
+  String get taskNameError => 'أدخل اسمًا.';
+
+  @override
+  String get taskCategory => 'الفئة';
+
+  @override
+  String get taskPersonal => 'شخصي';
+
+  @override
+  String get taskMedication => 'دواء';
+
+  @override
+  String get taskWellness => 'عافية';
+
+  @override
+  String get taskPriority => 'الأولوية';
+
+  @override
+  String get taskStandard => 'عادية';
+
+  @override
+  String get taskHigh => 'عالية';
+
+  @override
+  String get taskMinutes => 'الدقائق المقدرة';
+
+  @override
+  String get taskMinutesError => 'أدخل عددًا صحيحًا من ١ إلى ٢٤٠.';
+
+  @override
+  String get taskSteps => 'خطوات صغيرة';
+
+  @override
+  String get taskBreakdown => 'استخدم تقسيمًا تجريبيًا';
+
+  @override
+  String get taskSample => '١. جهّز ما تحتاج إليه\n٢. نفّذ أصغر خطوة مفيدة\n٣. راجع وأنهِ المهمة';
+
+  @override
+  String get taskSave => 'حفظ';
+
+  @override
+  String get taskDelete => 'حذف';
+
+  @override
+  String get thoughtPrompt => 'ما الذي تفكر فيه؟';
+
+  @override
+  String get thoughtSample => 'خطط لظهيرة هادئة';
+
+  @override
+  String get thoughtCapture => 'احفظ الفكرة';
+
+  @override
+  String get thoughtError => 'أدخل فكرة.';
+
+  @override
+  String get thoughtConvert => 'تحويل إلى مهمة';
+
+  @override
+  String get adhdLoading => 'جارٍ تحميل المهام والأفكار…';
+
+  @override
+  String get adhdLoadError => 'تعذّر تحميل المهام والأفكار.';
+
+  @override
+  String get adhdSaveError => 'تعذّر حفظ التغييرات. حاول مرة أخرى.';
+
+  @override
+  String get adhdRetry => 'إعادة المحاولة';
+
+  @override
+  String get adhdTemporary => 'التخزين الآمن غير متاح. التغييرات مؤقتة.';
+
+  @override
   String demoReply(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

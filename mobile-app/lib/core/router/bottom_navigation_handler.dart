@@ -54,7 +54,7 @@ class BottomNavigationHandler {
         modeItems = [
           CuraNavDestination(
             id: 'current',
-            label: l10n.navHome,
+            label: l10n.currentTask,
             icon: Icons.track_changes,
             routePath: RouteNames.home,
           ),
@@ -62,6 +62,7 @@ class BottomNavigationHandler {
             id: 'planner',
             label: l10n.navPlan,
             icon: Icons.checklist,
+            routePath: RouteNames.planner,
           ),
           CuraNavDestination(
             id: 'timer',
@@ -123,14 +124,33 @@ class BottomNavigationHandler {
   }
 
   static List<CuraNavDestination> moreDestinations(AppLocalizations l10n,
-      {bool normal = false, bool simpleNav = false}) {
+      {bool normal = false, bool simpleNav = false, bool adhd = false}) {
     return [
-      CuraNavDestination(
-        id: 'home',
-        label: l10n.navHome,
-        icon: Icons.home_outlined,
-        routePath: RouteNames.home,
-      ),
+      if (adhd) ...[
+        CuraNavDestination(
+            id: 'current',
+            label: l10n.currentTask,
+            icon: Icons.track_changes,
+            routePath: RouteNames.home),
+        CuraNavDestination(
+            id: 'planner',
+            label: l10n.taskPlanner,
+            icon: Icons.checklist,
+            routePath: RouteNames.planner),
+        CuraNavDestination(
+            id: 'timer', label: l10n.navTimer, icon: Icons.timer_outlined),
+        CuraNavDestination(
+            id: 'brain',
+            label: l10n.brainDump,
+            icon: Icons.psychology_outlined,
+            routePath: RouteNames.brain),
+      ] else
+        CuraNavDestination(
+          id: 'home',
+          label: l10n.navHome,
+          icon: Icons.home_outlined,
+          routePath: RouteNames.home,
+        ),
       CuraNavDestination(
         id: 'modes',
         routePath: RouteNames.modes,

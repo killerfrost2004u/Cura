@@ -17,6 +17,12 @@ import '../storage/secure_storage_service.dart';
 import '../router/app_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import '../../features/adhd/data/datasources/local_adhd_source.dart';
+import '../../features/adhd/data/repositories/local_adhd_repository.dart';
+import '../../features/adhd/domain/repositories/adhd_repository.dart';
+import '../../features/adhd/domain/usecases/manage_adhd.dart';
+import '../../features/adhd/presentation/cubit/adhd_cubit.dart';
+import '../../features/onboarding/domain/entities/app_mode.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -64,6 +70,32 @@ Future<void> initServiceLocator({
     dispose: (service) => service.dispose(),
   );
 
+  String activeAccount() {
+    final user = sl<AuthCubit>().state.user!;
+    return mockMode
+        ? 'demo.${user.email.trim().toLowerCase()}'
+        : 'live.${user.id}';
+  }
+
+  sl.registerLazySingleton(() => LocalAdhdSource(sl()));
+  sl.registerLazySingleton(() => const MockAdhdSource());
+  sl.registerLazySingleton<AdhdRepository>(
+      () => LocalAdhdRepository(sl(), sl()));
+  sl.registerLazySingleton(() => ManageAdhd(sl()));
+  sl.registerFactory(() {
+    final account = activeAccount();
+    final modes = sl<ModeCubit>();
+    return AdhdCubit(
+        sl(),
+        account,
+        sl(),
+        () =>
+            modes.state.selected == AppMode.adhd &&
+            !modes.state.needsPrivacy &&
+            sl<AuthCubit>().state.user != null &&
+            activeAccount() == account);
+  });
+
   sl.registerLazySingleton(() => LocalPlanSource(sl()));
   sl.registerLazySingleton(() => const MockPlanSource());
   sl.registerLazySingleton<PlanRepository>(
@@ -71,11 +103,7 @@ Future<void> initServiceLocator({
   sl.registerLazySingleton(() => LoadPlan(sl()));
   sl.registerLazySingleton(() => SavePlan(sl()));
   sl.registerFactory(() {
-    final user = sl<AuthCubit>().state.user!;
-    final account = mockMode
-        ? 'demo.${user.email.trim().toLowerCase()}'
-        : 'live.${user.id}';
-    return PlannerCubit(sl(), sl(), sl(), account);
+    return PlannerCubit(sl(), sl(), sl(), activeAccount());
   });
   sl.registerFactory(() => ScheduleCubit(DateTime.now()));
   // The assistant and command catalog always run locally, including with live auth.

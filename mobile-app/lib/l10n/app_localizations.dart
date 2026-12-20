@@ -523,6 +523,55 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{Demo reply: You have no open reminders today.} =1{Demo reply: You have one open reminder today.} other{Demo reply: You have {count} open reminders today.}} Check your dashboard for details.'**
   String demoReply(int count);
+
+  String get adhdMode;
+  String get currentTask;
+  String get taskPlanner;
+  String get brainDump;
+  String get oneThing;
+  String get caughtUp;
+  String get smallStep;
+  String get startTask;
+  String get pauseTask;
+  String get completeTask;
+  String get tasksCompleted;
+  String get taskItems;
+  String get taskAdd;
+  String get taskEmpty;
+  String get taskMin;
+  String get taskHighPriority;
+  String get taskScheduled;
+  String get taskCompleted;
+  String get taskUndo;
+  String get taskComplete;
+  String get taskEdit;
+  String get taskDetails;
+  String get taskName;
+  String get taskNameError;
+  String get taskCategory;
+  String get taskPersonal;
+  String get taskMedication;
+  String get taskWellness;
+  String get taskPriority;
+  String get taskStandard;
+  String get taskHigh;
+  String get taskMinutes;
+  String get taskMinutesError;
+  String get taskSteps;
+  String get taskBreakdown;
+  String get taskSample;
+  String get taskSave;
+  String get taskDelete;
+  String get thoughtPrompt;
+  String get thoughtSample;
+  String get thoughtCapture;
+  String get thoughtError;
+  String get thoughtConvert;
+  String get adhdLoading;
+  String get adhdLoadError;
+  String get adhdSaveError;
+  String get adhdRetry;
+  String get adhdTemporary;
 }
 
 class _AppLocalizationsDelegate
