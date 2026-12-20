@@ -1,3 +1,10 @@
+import '../../features/ai_assistant/presentation/cubit/assistant_cubits.dart';
+import '../../features/app_control/presentation/cubit/app_control_cubit.dart';
+import '../../features/ai_assistant/domain/repositories/assistant_repository.dart';
+import '../../features/ai_assistant/data/assistant_mock_data_source.dart';
+import '../../features/ai_assistant/domain/usecases/assistant_actions.dart';
+import '../../features/app_control/domain/app_commands.dart';
+import '../../features/app_control/data/app_control_mock_data_source.dart';
 import '../../features/reminders/data/datasources/local_plan_source.dart';
 import '../../features/reminders/data/repositories/local_plan_repository.dart';
 import '../../features/reminders/domain/repositories/plan_repository.dart';
@@ -71,6 +78,16 @@ Future<void> initServiceLocator({
     return PlannerCubit(sl(), sl(), sl(), account);
   });
   sl.registerFactory(() => ScheduleCubit(DateTime.now()));
+  // The assistant and command catalog always run locally, including with live auth.
+  sl.registerLazySingleton<AssistantRepository>(AssistantMockDataSource.new);
+  sl.registerLazySingleton(() => SendChatMessage(sl()));
+  sl.registerLazySingleton(() => AdvanceVoiceDemo(sl()));
+  sl.registerFactory(() => ChatCubit(sl(), sl()));
+  sl.registerFactory(() => VoiceAssistantCubit(sl(), sl()));
+  sl.registerLazySingleton<AppControlRepository>(AppControlMockDataSource.new);
+  sl.registerLazySingleton(() => GetSupportedApps(sl()));
+  sl.registerLazySingleton(() => PreviewAppCommand(sl()));
+  sl.registerFactory(() => AppControlCubit(sl(), sl()));
 
   sl.registerLazySingleton<NetworkInfo>(() => const NetworkInfoImpl());
 

@@ -11,6 +11,12 @@ import '../../../reminders/presentation/widgets/plan_widgets.dart';
 import '../../../settings/presentation/widgets/settings_panel.dart';
 
 extension ShortcutDisplay on Shortcut {
+  String? get route => switch (this) {
+        Shortcut.chat => RouteNames.chat,
+        Shortcut.apps => RouteNames.apps,
+        Shortcut.reminders => RouteNames.reminders,
+        Shortcut.timer => null
+      };
   String title(BuildContext c) => switch (this) {
         Shortcut.reminders => c.t('Set a reminder', 'ضبط تذكير'),
         Shortcut.timer => c.t('Focus timer', 'مؤقت التركيز'),
@@ -63,6 +69,10 @@ class QuickActionsScreen extends StatelessWidget {
                           style: const TextStyle(fontWeight: FontWeight.bold)))
                 ]),
                 Wrap(spacing: 8, runSpacing: 8, children: [
+                  if (action.route != null)
+                    AppButton(
+                        label: t('Open', 'فتح'),
+                        onPressed: () => context.push(action.route!)),
                   AppButton(
                       label: order.contains(action)
                           ? t('Remove favorite', 'إزالة من المفضلة')
@@ -105,8 +115,8 @@ class FavoriteTile extends StatelessWidget {
           side: BorderSide(color: context.curaLine)),
       child: InkWell(
           onTap: () {
-            if (action == Shortcut.reminders) {
-              context.push(RouteNames.reminders);
+            if (action.route != null) {
+              context.push(action.route!);
             } else {
               context.feedback(context.t(
                   'This shortcut is unavailable in the local preview.',

@@ -98,11 +98,13 @@ class BottomNavigationHandler {
           ),
           CuraNavDestination(
             id: 'voice',
+            routePath: RouteNames.voice,
             label: l10n.navVoice,
             icon: Icons.mic_none,
           ),
           CuraNavDestination(
             id: 'chat',
+            routePath: RouteNames.chat,
             label: l10n.navChat,
             icon: Icons.chat_bubble_outline,
           ),
@@ -121,7 +123,7 @@ class BottomNavigationHandler {
   }
 
   static List<CuraNavDestination> moreDestinations(AppLocalizations l10n,
-      {bool normal = false}) {
+      {bool normal = false, bool simpleNav = false}) {
     return [
       CuraNavDestination(
         id: 'home',
@@ -165,6 +167,17 @@ class BottomNavigationHandler {
         icon: Icons.settings_outlined,
       ),
       if (normal) ...[
+        if (simpleNav)
+          CuraNavDestination(
+              id: 'chat',
+              routePath: RouteNames.chat,
+              label: l10n.navChat,
+              icon: Icons.chat_bubble_outline),
+        CuraNavDestination(
+            id: 'apps',
+            routePath: RouteNames.apps,
+            label: l10n.appControl,
+            icon: Icons.apps),
         CuraNavDestination(
             id: 'reminders',
             label: l10n.localeName.startsWith('ar') ? 'التذكيرات' : 'Reminders',

@@ -2,25 +2,58 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 
+import '../constants/voice_assistant_status.dart';
+
 class CuraOrb extends StatefulWidget {
-  const CuraOrb(this.size, {super.key, this.cycles});
+  const CuraOrb(this.size,
+      {super.key, this.cycles, this.state = VoiceAssistantStatus.idle});
+  final VoiceAssistantStatus state;
   final double size;
   final int? cycles;
   @override
-  State<CuraOrb> createState() => _CuraOrbState();
+  State<CuraOrb> createState() => _CuraVoiceAssistantStatus();
 }
 
-class _CuraOrbState extends State<CuraOrb> with SingleTickerProviderStateMixin {
+class _CuraVoiceAssistantStatus extends State<CuraOrb>
+    with SingleTickerProviderStateMixin {
   late final _pulse = AnimationController(
       vsync: this, duration: const Duration(milliseconds: 2500));
   @override
+  void didUpdateWidget(CuraOrb oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.state != widget.state) {
+      _pulse.reset();
+      _sync();
+    }
+  }
+
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _sync();
+  }
+
+  void _sync() {
+    if (const {
+      VoiceAssistantStatus.success,
+      VoiceAssistantStatus.offline,
+      VoiceAssistantStatus.error
+    }.contains(widget.state)) {
+      _pulse.reset();
+      return;
+    }
     if (MediaQuery.disableAnimationsOf(context) ||
         MediaQuery.accessibleNavigationOf(context)) {
       _pulse.reset();
     } else if (!_pulse.isAnimating) {
-      _pulse.repeat(reverse: true, count: widget.cycles);
+      final thinking = widget.state == VoiceAssistantStatus.thinking;
+      _pulse.duration = Duration(
+          milliseconds: thinking
+              ? 6000
+              : widget.state == VoiceAssistantStatus.listening
+                  ? 700
+                  : 2500);
+      _pulse.repeat(reverse: !thinking, count: widget.cycles);
     }
   }
 
@@ -33,19 +66,62 @@ class _CuraOrbState extends State<CuraOrb> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) => SizedBox(
       width: widget.size,
-      child: AspectRatio(
-          aspectRatio: 1,
-          child: Stack(fit: StackFit.expand, children: [
-            const CustomPaint(painter: _Halo()),
-            ScaleTransition(
-                scale: Tween(begin: 1.0, end: 1.035)
-                    .animate(_pulse.drive(CurveTween(curve: Curves.easeInOut))),
-                child: RepaintBoundary(
-                    child: CustomPaint(
-                        painter: _Core(Theme.of(context)
-                            .colorScheme
-                            .surfaceContainerHigh))))
-          ])));
+      child: AspectRatio(aspectRatio: 1, child: _visual(context)));
+  Widget _visual(BuildContext context) {
+    final status = widget.state;
+    final core = RepaintBoundary(
+        child: CustomPaint(
+            painter:
+                _Core(Theme.of(context).colorScheme.surfaceContainerHigh)));
+    final halo = CustomPaint(painter: _Halo(status));
+    final scale = Tween(begin: 1.0, end: 1.035)
+        .animate(_pulse.drive(CurveTween(curve: Curves.easeInOut)));
+    final image = Stack(fit: StackFit.expand, children: [
+      status == VoiceAssistantStatus.listening
+          ? ScaleTransition(
+              scale: Tween(begin: .89, end: 1.0).animate(_pulse), child: halo)
+          : halo,
+      status == VoiceAssistantStatus.thinking
+          ? RotationTransition(turns: _pulse, child: core)
+          : ScaleTransition(scale: scale, child: core),
+      if (status == VoiceAssistantStatus.success ||
+          status == VoiceAssistantStatus.error)
+        Center(
+            child: Icon(
+                status == VoiceAssistantStatus.success
+                    ? Icons.check_rounded
+                    : Icons.error_outline,
+                color: status == VoiceAssistantStatus.success
+                    ? _mint
+                    : const Color(0xfff87171),
+                size: widget.size * .19))
+    ]);
+    if (status != VoiceAssistantStatus.offline) return image;
+    return ColorFiltered(
+        colorFilter: const ColorFilter.matrix([
+          .3,
+          .59,
+          .11,
+          0,
+          0,
+          .3,
+          .59,
+          .11,
+          0,
+          0,
+          .3,
+          .59,
+          .11,
+          0,
+          0,
+          0,
+          0,
+          0,
+          .78,
+          0
+        ]),
+        child: image);
+  }
 }
 
 const _mint = AppColors.orbMint,
@@ -56,7 +132,8 @@ const _center = Offset(150, 150);
 Color _alpha(Color color, double alpha) => color.withValues(alpha: alpha);
 
 class _Halo extends CustomPainter {
-  const _Halo();
+  const _Halo(this.status);
+  final VoiceAssistantStatus status;
   @override
   void paint(Canvas canvas, Size size) {
     canvas.scale(size.width / 300);
@@ -75,7 +152,11 @@ class _Halo extends CustomPainter {
           ]).createShader(Rect.fromCircle(center: _center, radius: 149)));
     final ring = Paint()..style = PaintingStyle.stroke;
     for (var i = 0; i < 3; i++) {
-      ring.color = _alpha(_cyan, .24 - i * .055);
+      ring.color = switch (status) {
+        VoiceAssistantStatus.error => const Color(0xaff87171),
+        VoiceAssistantStatus.success => _alpha(_mint, .68),
+        _ => _alpha(_cyan, .24 - i * .055),
+      };
       if (i == 1) {
         for (double a = 0; a < 2 * pi; a += 7 / 130) {
           canvas.drawArc(Rect.fromCircle(center: _center, radius: 130), a,
@@ -100,7 +181,7 @@ class _Halo extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_Halo old) => false;
+  bool shouldRepaint(_Halo old) => old.status != status;
 }
 
 class _Core extends CustomPainter {
